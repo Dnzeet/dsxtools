@@ -32,7 +32,7 @@ The original project lists DualShock 4, DualSense, DualSense Edge and the PS VR2
 
 ## Log
 
-The Log button in the top bar shows the commands the app has sent to the controller (reads are not listed) along with any errors, and the text can be copied.
+The Log link in the page's top navigation bar shows the commands the app has sent to the controller (reads are not listed) along with any errors, and the text can be copied.
 
 ## Limitations
 
