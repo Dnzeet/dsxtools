@@ -31,7 +31,7 @@ html[data-bs-theme="dark"] {
 }
 
 html[data-bs-theme] {
-  font-size: 14px;
+  font-size: clamp(11px, 2.4vh, 14px);
   --bs-body-bg: var(--ds-bg);
   --bs-body-color: var(--ds-ink);
   --bs-body-font-family: var(--ds-font);
@@ -283,12 +283,52 @@ hr {
   white-space: nowrap;
 }
 
-/* ---- main layout: nav rail + content ---------------------------------- */
+/* ---- page frame: fixed to the screen, nothing scrolls ------------------ */
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+nav.navbar {
+  flex: none;
+}
+
+body > .container.p-2 {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+#offlinebar,
+#onlinebar {
+  flex: none;
+}
+
+body:has(#mainmenu:not([style*="display: none"])) footer {
+  display: none;
+}
+
+/* ---- nav rail + content ------------------------------------------------ */
 
 #mainmenu {
+  flex: 1 1 auto;
+  min-height: 0;
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  column-gap: 20px;
+  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: 16px;
+  width: 100%;
+  margin: 0 !important;
   padding: 0;
   max-width: none;
 }
@@ -297,13 +337,11 @@ hr {
   flex-direction: column;
   flex-wrap: nowrap;
   gap: 4px;
-  position: sticky;
-  top: 0;
-  align-self: start;
   margin: 0 !important;
-  padding: 12px 12px 12px 0;
+  padding: 8px 12px 8px 0;
   border: 0;
   border-right: 1px solid var(--ds-line);
+  overflow-y: auto;
 }
 
 #mainTabs .nav-item {
@@ -312,7 +350,7 @@ hr {
 
 #mainTabs .nav-link {
   width: 100%;
-  height: 44px;
+  height: 40px;
   padding: 0 12px;
   border: 0;
   border-radius: 8px;
@@ -332,39 +370,69 @@ hr {
 
 #mainTabsContent {
   min-width: 0;
-  padding: 12px 0;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  padding: 8px 0;
 }
 
-/* calibration tab: controller drawing first, then actions */
-#controller-content > .row {
-  --bs-gutter-x: 20px;
-  --bs-gutter-y: 12px;
+#mainTabsContent > .tab-pane {
+  height: 100%;
 }
 
-#controller-content > .row > .col-md-6:first-child {
+/* calibration tab: three columns that always fit the screen */
+.ds-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  height: 100%;
+}
+
+.ds-col {
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
 
-#controller-content br {
+.ds-col::-webkit-scrollbar {
   display: none;
 }
 
+.ds-col .card {
+  flex: none;
+  margin: 0;
+}
+
+.ds-col-actions .vstack {
+  flex: none;
+  padding: 0 !important;
+  gap: 8px !important;
+}
+
+html .ds-btn {
+  min-height: 38px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
 #controller-svg-container {
-  order: 1;
+  flex: 0 1 auto;
+  min-height: 0;
   margin: 0 !important;
 }
 
 #controller-svg-container svg {
   width: 100% !important;
   max-width: 100% !important;
-  max-height: 240px;
   height: auto;
+  max-height: calc(100vh - 190px);
 }
 
 #quick-tests-div {
-  order: 2;
-  margin-top: 8px;
+  flex: none;
 }
 
 #quick-tests-div .btn {
@@ -372,21 +440,20 @@ hr {
   margin: 0 !important;
 }
 
-#controller-content > .row > .col-md-6:first-child > .card {
-  order: 3;
-  margin-top: 12px;
+#fwinfo {
+  margin: 0;
+  padding: 4px 0 !important;
+  font-size: 12px;
 }
 
-#controller-content > .row > .col-md-6:last-child {
-  min-width: 0 !important;
-}
-
-#controller-content .vstack.p-2 {
-  padding: 0 !important;
+#infoshowall {
+  padding: 0 0 8px !important;
 }
 
 #stickCanvas {
-  max-width: 100%;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
 }
 
 /* ---- modals ----------------------------------------------------------- */
