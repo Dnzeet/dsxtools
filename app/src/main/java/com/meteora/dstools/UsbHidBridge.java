@@ -111,6 +111,19 @@ public class UsbHidBridge {
         return calibrating;
     }
 
+    private volatile Runnable logHandler;
+
+    public void setLogHandler(Runnable r) {
+        logHandler = r;
+    }
+
+    /** Called from the page (navbar "Log" link). */
+    @JavascriptInterface
+    public void showLog() {
+        Runnable r = logHandler;
+        if (r != null) main.post(r);
+    }
+
     public void setWriteEnabled(boolean on) {
         writeEnabled = on;
         log(on ? "WRITE MODE: ON" : "WRITE MODE: OFF (read-only)");

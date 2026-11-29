@@ -44,8 +44,6 @@ public class MainActivity extends Activity {
 
     private WebView web;
     private UsbHidBridge bridge;
-    private LinearLayout bar;
-    private TextView statusView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,46 +59,8 @@ public class MainActivity extends Activity {
     }
 
     private void buildUi() {
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-
-        bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(12), dp(2), dp(8), dp(2));
-
-        statusView = new TextView(this);
-        statusView.setTextSize(12);
-        statusView.setTypeface(Typeface.DEFAULT_BOLD);
-        statusView.setTextColor(0xFF000000);
-        bar.addView(statusView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        Button logBtn = new Button(this);
-        logBtn.setText("Log");
-        logBtn.setAllCaps(false);
-        logBtn.setTextSize(13);
-        logBtn.setMinHeight(0);
-        logBtn.setMinimumHeight(0);
-        logBtn.setMinWidth(0);
-        logBtn.setMinimumWidth(0);
-        logBtn.setPadding(dp(14), 0, dp(14), 0);
-        logBtn.setOnClickListener(v -> showLog());
-        bar.addView(logBtn, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, dp(30)));
-
         web = new WebView(this);
-
-        root.addView(bar, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        root.addView(web, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-        setContentView(root);
-        updateBar();
-    }
-
-    private void updateBar() {
-        statusView.setText("Don't unplug the controller during calibration");
-        bar.setBackgroundColor(0xFFE0E0E0);
+        setContentView(web);
     }
 
     private void setupWebView() {
@@ -172,6 +132,7 @@ public class MainActivity extends Activity {
 
         bridge = new UsbHidBridge(this, web);
         web.addJavascriptInterface(bridge, "AndroidHID");
+        bridge.setLogHandler(this::showLog);
 
         web.loadUrl(START_URL);
     }
