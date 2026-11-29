@@ -1,0 +1,475 @@
+/*
+ * Android landscape layout.
+ * Loaded last (see gulpfile.js), so it overrides the base styles and Bootstrap.
+ */
+
+:root {
+  --ds-font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ds-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+html[data-bs-theme="light"] {
+  --ds-bg: #efede8;
+  --ds-surface: #f6f4ef;
+  --ds-ink: #1b1b19;
+  --ds-muted: #6b6a64;
+  --ds-line: #d2cfc7;
+  --ds-accent: #d4421e;
+  --ds-accent-hover: #bc3a19;
+  --ds-on-accent: #ffffff;
+}
+
+html[data-bs-theme="dark"] {
+  --ds-bg: #161615;
+  --ds-surface: #1e1e1c;
+  --ds-ink: #eceae4;
+  --ds-muted: #a3a19a;
+  --ds-line: #34332f;
+  --ds-accent: #e8643f;
+  --ds-accent-hover: #f07a58;
+  --ds-on-accent: #161615;
+}
+
+html[data-bs-theme] {
+  font-size: 14px;
+  --bs-body-bg: var(--ds-bg);
+  --bs-body-color: var(--ds-ink);
+  --bs-body-font-family: var(--ds-font);
+  --bs-border-color: var(--ds-line);
+  --bs-secondary-color: var(--ds-muted);
+  --bs-secondary-bg: var(--ds-surface);
+  --bs-tertiary-bg: var(--ds-surface);
+  --bs-link-color: var(--ds-ink);
+  --bs-link-hover-color: var(--ds-accent);
+  --bs-primary: var(--ds-accent);
+  --bs-border-radius: 10px;
+}
+
+body {
+  padding-bottom: 0;
+  font-family: var(--ds-font);
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+}
+
+pre {
+  font-family: var(--ds-mono);
+  font-size: 13px;
+  margin: 0;
+}
+
+.container,
+.container-fluid {
+  max-width: none;
+}
+
+.container.p-2 {
+  padding: 0 12px !important;
+}
+
+/* ---- top bar ---------------------------------------------------------- */
+
+nav.navbar {
+  --bs-navbar-padding-y: 0.25rem;
+  background: transparent !important;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.navbar-brand {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.navbar-toggler {
+  display: none;
+}
+
+.navbar-collapse {
+  display: flex !important;
+  flex-basis: auto;
+}
+
+.navbar-nav {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---- buttons ---------------------------------------------------------- */
+
+html .btn {
+  --bs-btn-border-radius: 10px;
+  --bs-btn-font-weight: 500;
+  --bs-btn-padding-y: 0.55rem;
+  box-shadow: none;
+}
+
+html .btn-primary,
+html .btn-outline-primary,
+html .btn-outline-secondary,
+html .btn-secondary,
+html .btn-danger {
+  --bs-btn-color: var(--ds-ink);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--ds-ink);
+  --bs-btn-hover-color: var(--ds-bg);
+  --bs-btn-hover-bg: var(--ds-ink);
+  --bs-btn-hover-border-color: var(--ds-ink);
+  --bs-btn-active-color: var(--ds-bg);
+  --bs-btn-active-bg: var(--ds-ink);
+  --bs-btn-active-border-color: var(--ds-ink);
+  --bs-btn-disabled-color: var(--ds-muted);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: var(--ds-line);
+}
+
+html .btn-secondary,
+html .btn-danger,
+html .btn-outline-secondary {
+  --bs-btn-border-color: var(--ds-line);
+}
+
+html .btn-success {
+  --bs-btn-color: var(--ds-on-accent);
+  --bs-btn-bg: var(--ds-accent);
+  --bs-btn-border-color: var(--ds-accent);
+  --bs-btn-hover-color: var(--ds-on-accent);
+  --bs-btn-hover-bg: var(--ds-accent-hover);
+  --bs-btn-hover-border-color: var(--ds-accent-hover);
+  --bs-btn-active-color: var(--ds-on-accent);
+  --bs-btn-active-bg: var(--ds-accent-hover);
+  --bs-btn-active-border-color: var(--ds-accent-hover);
+  --bs-btn-disabled-color: var(--ds-muted);
+  --bs-btn-disabled-bg: var(--ds-line);
+  --bs-btn-disabled-border-color: var(--ds-line);
+}
+
+/* ---- cards ------------------------------------------------------------ */
+
+.card {
+  --bs-card-bg: transparent;
+  --bs-card-cap-bg: transparent;
+  --bs-card-border-color: var(--ds-line);
+  --bs-card-border-radius: 12px;
+  box-shadow: none;
+}
+
+.card-header {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 14px;
+  background: transparent;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.card-header i,
+#mainTabs .nav-link i {
+  display: none;
+}
+
+.card-body {
+  padding: 8px 14px;
+}
+
+hr {
+  margin: 4px 0;
+  border-color: var(--ds-line);
+  opacity: 1;
+}
+
+/* ---- connect screen --------------------------------------------------- */
+
+#offlinebar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  min-height: 250px;
+  padding: 16px 24px;
+}
+
+#offlinebar .ds-ring {
+  flex: none;
+  width: 190px;
+  height: 190px;
+}
+
+#offlinebar .ds-connect-text {
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#offlinebar p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ds-muted);
+}
+
+#offlinebar .btn {
+  width: 220px;
+  height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ds-on-accent);
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+}
+
+#offlinebar .btn:hover {
+  background: var(--ds-accent-hover);
+  border-color: var(--ds-accent-hover);
+}
+
+#aboutdrift {
+  position: static !important;
+  padding: 0 24px 8px;
+  font-size: 12px;
+  color: var(--ds-muted);
+}
+
+#aboutdrift .container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+#aboutdrift .container > div:first-child {
+  border: 0 !important;
+  border-top: 1px solid var(--ds-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ds-muted) !important;
+  padding: 10px 0 !important;
+  margin: 0 !important;
+}
+
+#aboutdrift p {
+  margin-bottom: 4px !important;
+}
+
+/* ---- connected bar ---------------------------------------------------- */
+
+#onlinebar.vstack {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0 !important;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+#onlinebar .row {
+  flex: 1;
+  margin: 0;
+  align-items: center;
+}
+
+#onlinebar .row > * {
+  width: auto;
+  padding: 0;
+}
+
+#onlinebar p {
+  margin: 0;
+}
+
+#onlinebar br {
+  display: none;
+}
+
+#onlinebar .btn {
+  white-space: nowrap;
+}
+
+/* ---- main layout: nav rail + content ---------------------------------- */
+
+#mainmenu {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  column-gap: 20px;
+  padding: 0;
+  max-width: none;
+}
+
+#mainTabs {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  margin: 0 !important;
+  padding: 12px 12px 12px 0;
+  border: 0;
+  border-right: 1px solid var(--ds-line);
+}
+
+#mainTabs .nav-item {
+  width: 100%;
+}
+
+#mainTabs .nav-link {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--ds-ink);
+}
+
+#mainTabs .nav-link:hover:not(.active) {
+  background: var(--ds-surface);
+}
+
+#mainTabs .nav-link.active {
+  background: var(--ds-ink);
+  color: var(--ds-bg);
+}
+
+#mainTabsContent {
+  min-width: 0;
+  padding: 12px 0;
+}
+
+/* calibration tab: controller drawing first, then actions */
+#controller-content > .row {
+  --bs-gutter-x: 20px;
+  --bs-gutter-y: 12px;
+}
+
+#controller-content > .row > .col-md-6:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+#controller-content br {
+  display: none;
+}
+
+#controller-svg-container {
+  order: 1;
+  margin: 0 !important;
+}
+
+#controller-svg-container svg {
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: 240px;
+  height: auto;
+}
+
+#quick-tests-div {
+  order: 2;
+  margin-top: 8px;
+}
+
+#quick-tests-div .btn {
+  width: 100%;
+  margin: 0 !important;
+}
+
+#controller-content > .row > .col-md-6:first-child > .card {
+  order: 3;
+  margin-top: 12px;
+}
+
+#controller-content > .row > .col-md-6:last-child {
+  min-width: 0 !important;
+}
+
+#controller-content .vstack.p-2 {
+  padding: 0 !important;
+}
+
+#stickCanvas {
+  max-width: 100%;
+}
+
+/* ---- modals ----------------------------------------------------------- */
+
+.modal-dialog {
+  --bs-modal-width: 780px;
+}
+
+.modal-content {
+  background: var(--ds-bg);
+  border: 1px solid var(--ds-line);
+  border-radius: 14px;
+}
+
+.modal-header,
+.modal-footer {
+  padding: 10px 16px;
+  border-color: var(--ds-line);
+}
+
+/* quick test fills the screen so the controller drawing can sit next to the text */
+#quickTestModal .modal-dialog {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+#quickTestModal .modal-content {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+#quickTestModal .modal-body {
+  overflow-y: auto;
+}
+
+#buttons-test-collapse .accordion-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: start;
+}
+
+#buttons-test-collapse .accordion-body > * {
+  grid-column: 2;
+}
+
+#buttons-test-collapse .accordion-body > .d-flex.justify-content-center {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  margin-bottom: 0 !important;
+}
+
+#quick-test-controller-svg-placeholder {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+#quick-test-controller-svg-placeholder svg {
+  max-height: 62vh;
+}
+
+/* ---- footer and alerts ------------------------------------------------ */
+
+footer.fixed-bottom {
+  position: static !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-size: 12px;
+  color: var(--ds-muted);
+}
+
+#footbody {
+  flex-direction: row !important;
+  padding: 8px 0 !important;
+}
+
+#footbody i.fs-4 {
+  font-size: 14px !important;
+}
+
+.container-fluid.fixed-bottom {
+  bottom: 12px !important;
+}
