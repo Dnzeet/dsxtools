@@ -2,7 +2,7 @@
 
 An Android app that runs [DualShock Calibration GUI](https://dualshock-tools.github.io), the web tool for calibrating the analog sticks on PlayStation controllers, over a USB cable.
 
-The original tool is a web page that talks to the controller through WebHID. Android browsers and WebView don't have WebHID, so the page can't see a USB controller on a phone. This app ships the site's files in `web/` and puts a small bridge between the page and Android's USB host API. The tool's own code is not modified.
+The original tool is a web page that talks to the controller through WebHID. Android browsers and WebView don't have WebHID, so the page can't see a USB controller on a phone. This app ships the site's files in `web/` and puts a small bridge between the page and Android's USB host API. The calibration logic (`web/js`) is not modified. The interface is laid out for landscape: a navigation rail on the left, the controller drawing and actions side by side, and a full-screen button test. That layout lives in `web/scss/android.scss` plus a few markup changes in `web/index.html`.
 
 ## What you can do with it
 
@@ -23,18 +23,16 @@ The original project lists DualShock 4, DualSense, DualSense Edge and the PS VR2
 
 ## How it works
 
-`web/` is the unchanged site. When the app loads `index.html` it injects `res/raw/hid_polyfill.js`, which defines `navigator.hid` before any of the page's scripts run. Calls on that object go through a JavaScript interface to `UsbHidBridge.java`:
+`web/` is the original site with the landscape layout described above. When the app loads `index.html` it injects `res/raw/hid_polyfill.js`, which defines `navigator.hid` before any of the page's scripts run. Calls on that object go through a JavaScript interface to `UsbHidBridge.java`:
 
 - the HID report descriptor is read from the device and parsed, and the page gets the same report layout it would get from WebHID
 - feature reports are sent and received as HID control transfers
 - input reports are read from the interrupt IN endpoint and pushed to the page as `inputreport` events
 - report sizes are checked against the descriptor, and anything longer than the descriptor allows is rejected
 
-## Write mode
+## Log
 
-Calibration changes what is stored on the controller, so the app has a Write switch in the top bar. It is on by default. Turning it off puts the app in read-only mode: info, input and stick tests still work, while calibration commands and the NVS unlock are blocked.
-
-The Log button shows the commands the app has sent to the controller (reads are not listed) along with any errors, and the text can be copied.
+The Log button in the top bar shows the commands the app has sent to the controller (reads are not listed) along with any errors, and the text can be copied.
 
 ## Limitations
 
