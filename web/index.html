@@ -63,6 +63,9 @@
           <li class="nav-item">
             <a class="nav-link ds-i18n" href="#" onclick="show_faq_modal();">Frequently Asked Questions</a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" onclick="if (window.AndroidHID) { AndroidHID.showLog(); } return false;">Log</a>
+          </li>
           <li class="nav-item dropdown" id="navbarNavAltMarkup">
             <a class="nav-link dropdown-toggle" id="langMenuButton" role="button" href="#" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">
               <svg class="bi text-secondary" width="1.5em" height="1.5em" ><use xlink:href="#lang"/></svg>&nbsp;<span id="curLang">English</span>
@@ -160,34 +163,21 @@
       <div class="tab-content" id="mainTabsContent">
         <div class="tab-pane show active" id="controller-content" role="tabpanel" aria-labelledby="controller-tab">
           <!-- Main page content (controller info, calibration, joystick info) -->
-          <div class="row">
-            <div class="col-md-6 col-sm-12">
-              <div class="card">
-                <div class="card-header"><i class="fas fa-gamepad"></i>&nbsp;&nbsp;<span class="ds-i18n">Controller Info</span></div>
-                <div class="card-body">
-                  <dl class="row px-3 py-2" id="fwinfo"></dl>
-                  <span id="infoshowall" class="pb-4 px-4 row">
-                    <button class="btn btn-outline-secondary" onclick="show_info_tab()"><i class="fas fa-plus me-1"></i> <span class="ds-i18n">Show all</span></button>
-                  </span>
-                  </div>
+          <div class="ds-cols">
+            <div class="ds-col ds-col-view">
+              <div class="text-center mx-3" id="controller-svg-container">
+                <!-- DualSense 5 Controller SVG loaded from template -->
+                <div id="controller-svg-placeholder"></div>
               </div>
-              <br>
-
               <div class="d-flex justify-content-end" id="quick-tests-div">
                 <button type="button" class="btn btn-outline-primary ds-btn mb-3" onclick="show_quick_test_modal()" id="quick-test-btn">
                   <i class="fas fa-vial" id="quick-test-icon"></i>&nbsp;&nbsp;
                   <span id="quick-test-text" class="ds-i18n">Quick Test</span>
                 </button>
               </div>
-
-              <div class="text-center mx-3" id="controller-svg-container">
-                <!-- DualSense 5 Controller SVG loaded from template -->
-                <div id="controller-svg-placeholder"></div>
-              </div>
             </div>
-
-            <div class="col-md-6 col-sm-12" style="min-width: 330px;">
-              <div class="vstack gap-2 p-2">
+            <div class="ds-col ds-col-actions">
+              <div class="vstack gap-2">
                 <button type="button" class="btn btn-primary ds-btn" onclick="calibrate_stick_centers()" id="four-step-center-calib" style="display: none;">
                   <span class="ds-i18n">Calibrate stick center</span>
                 </button>
@@ -232,8 +222,19 @@
                 <button id="savechanges" type="button" class="btn btn-success ds-btn ds-i18n" onclick="flash_all_changes()">Save changes permanently</button>
                 <button id="restore-calibration-btn" type="button" class="btn btn-secondary ds-btn ds-i18n" onclick="openCalibrationHistoryModal()">Restore calibration</button>
                 <button type="button" class="btn btn-danger ds-btn ds-i18n" onclick="reboot_controller()" id="resetBtn">Reboot controller</button>
-
-                <div class="card" >
+              </div>
+              <div class="card">
+                <div class="card-header"><i class="fas fa-gamepad"></i>&nbsp;&nbsp;<span class="ds-i18n">Controller Info</span></div>
+                <div class="card-body">
+                  <dl class="row px-3 py-2" id="fwinfo"></dl>
+                  <span id="infoshowall" class="pb-4 px-4 row">
+                    <button class="btn btn-outline-secondary" onclick="show_info_tab()"><i class="fas fa-plus me-1"></i> <span class="ds-i18n">Show all</span></button>
+                  </span>
+                  </div>
+              </div>
+            </div>
+            <div class="ds-col ds-col-sticks">
+              <div class="card" >
                   <div class="card-header"><i class="fas fa-crosshairs"></i>&nbsp;&nbsp;<span class="ds-i18n">Joystick Info</span></div>
                   <div class="vstack px-2">
                     <center>
@@ -287,7 +288,6 @@
                     </center>
                   </div>
                 </div>
-              </div>
             </div>
           </div>
         </div>
