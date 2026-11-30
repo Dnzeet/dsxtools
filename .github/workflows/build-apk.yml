@@ -30,6 +30,9 @@ jobs:
           mkdir -p app/src/main/assets
           cp -r web/dist/. app/src/main/assets/
 
+      - name: Bundle CDN files for offline use
+        run: python3 scripts/make_offline.py app/src/main/assets
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
