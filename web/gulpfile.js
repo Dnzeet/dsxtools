@@ -52,7 +52,8 @@ const paths = {
       'assets/donate.png',
       'googlec4c2e36a49e62fa3.html',
       'images/*.*',
-      'fa.min.css'
+      'fa.min.css',
+      'webfonts/**/*.*'
     ],
     svg: 'assets/**/*.svg'
   },
