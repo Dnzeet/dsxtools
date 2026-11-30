@@ -42,15 +42,11 @@
 
   <nav class="navbar bg-body-tertiary border-bottom py-2">
     <div class="container-fluid d-flex justify-content-between align-items-center">
-      <a class="navbar-brand ds-i18n fw-bold d-flex align-items-center gap-2 mb-0" href="#" onclick="return false;">
-        <i class="fa-solid fa-gamepad text-primary"></i>
-        <span>DualShock Calibration GUI</span>
-      </a>
+      <a class="navbar-brand ds-i18n fw-bold mb-0" href="#" onclick="return false;">DualShock Calibration GUI</a>
 
-      <!-- Clean Settings Button -->
-      <button class="btn btn-outline-secondary d-flex align-items-center gap-2 px-3" type="button" onclick="show_settings_modal();" title="Settings & About">
-        <i class="fas fa-gear"></i>
-        <span class="d-none d-sm-inline">Settings</span>
+      <!-- Icon-only Settings Button -->
+      <button class="btn btn-outline-secondary d-flex align-items-center justify-content-center p-2" type="button" onclick="show_settings_modal();" title="Settings" style="width: 38px; height: 38px;">
+        <i class="fas fa-gear fs-6"></i>
       </button>
     </div>
   </nav>
@@ -393,12 +389,7 @@
   <!-- Clean Minimal Footer -->
   <footer class="fixed-bottom bg-body-tertiary border-top py-2">
     <div class="container text-center text-muted small">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <span>DualShock Tools Android Port • <span class="text-body fw-semibold">dnzeey</span></span>
-        <a href="#" class="text-decoration-none" onclick="show_settings_modal(); return false;">
-          <i class="fas fa-gear me-1"></i>Settings &amp; Info
-        </a>
-      </div>
+      <span>DualShock Tools Android Port • <span class="text-body fw-semibold">dnzeey</span></span>
     </div>
   </footer>
 </body>
