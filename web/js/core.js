@@ -115,6 +115,7 @@ function gboot() {
     });
 
     await loadAllTemplates();
+    theme.bindThemeSwitch();
 
     initAnalyticsApi(app); // init just with gu for now
     lang_init(app, handleLanguageChange, show_welcome_modal);
@@ -1307,6 +1308,12 @@ function show_popup(text, is_html = false) {
   bootstrap.Modal.getOrCreateInstance('#popupModal').show();
 }
 
+
+function show_settings_modal() {
+  la("settings_modal");
+  bootstrap.Modal.getOrCreateInstance('#settingsModal').show();
+}
+
 function show_faq_modal() {
   la("faq_modal");
   bootstrap.Modal.getOrCreateInstance('#faqModal').show();
@@ -1425,6 +1432,7 @@ window.gboot = gboot;
 window.connect = connect;
 window.disconnect = disconnectSync;
 window.show_faq_modal = show_faq_modal;
+window.show_settings_modal = show_settings_modal;
 window.show_info_tab = show_info_tab;
 window.copyValueToClipboard = copyValueToClipboard;
 

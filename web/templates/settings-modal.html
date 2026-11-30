@@ -1,0 +1,134 @@
+<!-- Settings Modal -->
+<div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title d-flex align-items-center gap-2" id="settingsModalLabel">
+          <i class="fas fa-gear"></i>
+          <span class="ds-i18n">Settings & About</span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        
+        <!-- Preferences Section -->
+        <h6 class="text-uppercase text-muted fw-bold mb-3" style="font-size: 0.8rem; letter-spacing: 0.5px;">Preferences</h6>
+        
+        <div class="card bg-body-tertiary border-0 mb-4">
+          <div class="card-body d-flex flex-column gap-3">
+            <!-- Theme Setting -->
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-semibold d-flex align-items-center gap-2">
+                  <i class="fas fa-circle-half-stroke"></i>
+                  <span>Theme (Dark / Light)</span>
+                </div>
+                <small class="text-muted">Toggle between dark and light appearance</small>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <i class="fas fa-sun text-warning"></i>
+                <div class="form-check form-switch m-0">
+                  <input class="form-check-input" type="checkbox" role="switch" id="colorModeSwitch" style="cursor: pointer; width: 2.5em; height: 1.25em;">
+                </div>
+                <i class="fas fa-moon text-primary"></i>
+              </div>
+            </div>
+
+            <hr class="my-1 opacity-25">
+
+            <!-- Language Setting -->
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-semibold d-flex align-items-center gap-2">
+                  <i class="fas fa-language"></i>
+                  <span>Language</span>
+                </div>
+                <small class="text-muted">Choose your preferred language</small>
+              </div>
+              <div class="dropdown">
+                <button class="btn btn-sm btn-outline-secondary dropdown-toggle d-flex align-items-center gap-1" type="button" id="langMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span id="curLang">English</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="langMenuButton" id="availLangs" style="max-height: 50vh; overflow-y: auto;">
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools & Help Section -->
+        <h6 class="text-uppercase text-muted fw-bold mb-3" style="font-size: 0.8rem; letter-spacing: 0.5px;">Help & Diagnostics</h6>
+        
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-2" onclick="bootstrap.Modal.getInstance('#settingsModal').hide(); show_faq_modal();">
+            <i class="fas fa-circle-question"></i>
+            <span class="ds-i18n">Frequently Asked Questions</span>
+          </button>
+          <button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-2" onclick="if (window.AndroidHID) { AndroidHID.showLog(); } return false;">
+            <i class="fas fa-file-lines"></i>
+            <span>Log (Diagnostics)</span>
+          </button>
+          <button type="button" class="btn btn-outline-secondary d-flex align-items-center gap-2" onclick="bootstrap.Modal.getInstance('#settingsModal').hide(); show_donate_modal();">
+            <i class="fas fa-heart text-danger"></i>
+            <span class="ds-i18n">Support this project</span>
+          </button>
+        </div>
+
+        <!-- About Section -->
+        <h6 class="text-uppercase text-muted fw-bold mb-3" style="font-size: 0.8rem; letter-spacing: 0.5px;">About</h6>
+        
+        <div class="card bg-body-tertiary border-0">
+          <div class="card-body">
+            <div class="mb-3">
+              <h6 class="fw-bold mb-1">DualShock & DualSense Calibration GUI (Android Port)</h6>
+              <p class="text-muted small mb-0">WebHID controller calibration tool ported to native Android WebView with OTG USB HID support.</p>
+            </div>
+
+            <!-- Credits Card -->
+            <div class="p-3 rounded bg-body border mb-3">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="fw-semibold small"><i class="fas fa-mobile-screen-button me-2 text-primary"></i>Android Port & Optimization:</span>
+                <span class="badge bg-primary-subtle text-primary fw-bold">dnzeey</span>
+              </div>
+              <div class="small">
+                GitHub Repository: 
+                <a href="https://github.com/Dnzeet/dsxtools" target="_blank" class="text-decoration-none fw-semibold">
+                  <i class="fa-brands fa-github me-1"></i>Dnzeet/dsxtools
+                </a>
+              </div>
+            </div>
+
+            <div class="p-3 rounded bg-body border mb-3">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="fw-semibold small"><i class="fas fa-globe me-2 text-info"></i>Original Web Project:</span>
+                <span class="text-muted small">dualshock-tools (v2.35)</span>
+              </div>
+              <div class="d-flex flex-wrap gap-3 small">
+                <a href="https://github.com/dualshock-tools/dualshock-tools.github.io" target="_blank" class="text-decoration-none">
+                  <i class="fa-brands fa-github me-1"></i>Original Source
+                </a>
+                <a href="https://discord.gg/w2P7Rrs2Yp" target="_blank" class="text-decoration-none">
+                  <i class="fa-brands fa-discord me-1"></i>Discord
+                </a>
+                <a href="mailto:ds4@the.al" target="_blank" class="text-decoration-none">
+                  <i class="fa-solid fa-envelope me-1"></i>Contact
+                </a>
+                <a href="https://the.al/ds_history/" target="_blank" class="text-decoration-none">
+                  <i class="fa-solid fa-clock-rotate-left me-1"></i>History
+                </a>
+              </div>
+            </div>
+
+            <div class="text-muted text-center small" style="font-size: 0.75rem;">
+              Version 2.35 • Built with ❤️ for Android
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
