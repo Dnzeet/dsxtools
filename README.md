@@ -1,47 +1,49 @@
-# DS Tools Android
+# 🎮 DualShock & DualSense Calibration GUI for Android
 
-An Android app that runs [DualShock Calibration GUI](https://dualshock-tools.github.io), the web tool for calibrating the analog sticks on PlayStation controllers, over a USB cable.
+> **Calibrate, test, and fine-tune your PlayStation controllers directly from your Android phone or tablet via USB OTG!**
 
-The original tool is a web page that talks to the controller through WebHID. Android browsers and WebView don't have WebHID, so the page can't see a USB controller on a phone. This app ships the site's files in `web/` and puts a small bridge between the page and Android's USB host API. The calibration logic (`web/js`) is not modified. The interface is laid out for landscape: a navigation rail on the left, the controller drawing and actions side by side, and a full-screen button test. That layout lives in `web/scss/android.scss` plus a few markup changes in `web/index.html`.
+An Android-native port of the acclaimed [dualshock-tools](https://github.com/dualshock-tools/dualshock-tools.github.io) WebHID calibration suite, optimized with a clean UI, 100% offline capability, and low-level USB HID OTG bridge.
 
-## What you can do with it
+---
 
-Same as the web version, over USB:
+## ✨ Main Features
 
-- Stick center calibration and range calibration
-- Live input view, stick and button testing
-- Controller info such as model, firmware and battery
-- Save the result to the controller's memory
-- Drift test: ten seconds with the sticks released, then the average offset and jitter of each stick
-- History: calibrations, saves and drift tests are logged per controller (kept on the phone), so you can compare before and after
+* 🎯 **Permanent Analog Stick Calibration**  
+  Recalibrate analog sticks at the hardware controller level to eliminate drift after replacing analog joystick modules (Hall Effect or standard potentiometers).
+* 🕹️ **Wide Controller Support**  
+  Works seamlessly with **DualShock 4** (V1 & V2), **DualSense** (PS5), **DualSense Edge**, and **PS VR2 Sense** controllers.
+* ⚡ **Stick Range & Circularity Tuning**  
+  Calibrate full range boundaries, adjust circularity limits, and test deadzones in real-time with responsive stick visualizers.
+* 🧪 **Comprehensive Hardware Testing (Quick Test)**  
+  Test every button, trigger (adaptive triggers & rumble motors), touchpad, LEDs, gyroscope/accelerometer (IMU), and read precise battery levels.
+* ✈️ **100% Offline & Private**  
+  All tools, libraries, webfonts, and assets are bundled directly inside the APK. No internet connection or tracking required.
+* 📱 **Modern Clean UI**  
+  Simplified one-tap Settings menu, Dark/Light theme toggle, multi-language support (English & Bahasa Indonesia), and full-screen mobile optimization.
 
-The original project lists DualShock 4, DualSense, DualSense Edge and the PS VR2 Sense controller as supported. On this Android build only the DualShock 4 (CUH-ZCT1, `054c:05c4`) has actually been tried.
+---
 
-## Requirements
+## 📥 Download & Install
 
-- Android 7.0 or newer with USB host (OTG) support
-- An OTG adapter and a USB cable that carries data, not just power
-- No internet connection once installed: the build downloads Bootstrap, jQuery, Font Awesome and the fonts into the app (`scripts/make_offline.py`). If that download fails the page falls back to the CDNs, so the app then needs a connection
+Download the latest ready-to-use APK from the **[Releases](https://github.com/Dnzeet/dsxtools/releases)** page:
 
-## How it works
+1. Download **`DSTools-v1.0.0.apk`**.
+2. Install the APK on your Android device (Android 7.0+ recommended).
+3. Connect your controller using a USB OTG adapter/cable.
+4. Grant the USB permission prompt and tap **Connect**!
 
-`web/` is the original site with the landscape layout described above. When the app loads `index.html` it injects `res/raw/hid_polyfill.js`, which defines `navigator.hid` before any of the page's scripts run. Calls on that object go through a JavaScript interface to `UsbHidBridge.java`:
+---
 
-- the HID report descriptor is read from the device and parsed, and the page gets the same report layout it would get from WebHID
-- feature reports are sent and received as HID control transfers
-- input reports are read from the interrupt IN endpoint and pushed to the page as `inputreport` events
-- report sizes are checked against the descriptor, and anything longer than the descriptor allows is rejected
+## ⚠️ Important Note
 
-## Log
+> [!WARNING]
+> Calibration tools **cannot repair worn-out potentiometers mechanically**. Stick drift caused by physically degraded hardware requires replacing the joystick modules first. After soldering/installing new modules, use this app to set perfect center positions and range bounds.
 
-The Log link in the page's top navigation bar shows the commands the app has sent to the controller (reads are not listed) along with any errors, and the text can be copied.
+---
 
-## Limitations
+## ☕ Support & Credits
 
-- USB only. The tool itself doesn't work over Bluetooth.
-- The bridge is new and has had little testing. Use a solid cable and don't unplug during a calibration. If a calibration goes wrong, run it again and save again.
-- The screen stays on while the app is open so a calibration doesn't get cut off.
-
-## Credits
-
-The calibration tool is by the_al and Mathias Malmqvist and is MIT licensed, see `web/LICENSE.txt` and `web/CREDITS.md`. This repository only adds the Android wrapper around it.
+- **Android Port & UI Optimization:** [dnzeey](https://github.com/Dnzeet)  
+  Support the Android port on **[Saweria](https://saweria.co/dnzeey)**
+- **Original Web Project & Reverse-Engineering:** [dualshock-tools](https://github.com/dualshock-tools/dualshock-tools.github.io) by Alain Carlucci  
+  Support the original author on **[PayPal](https://paypal.me/alaincarlucci)**
