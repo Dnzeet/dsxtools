@@ -91,7 +91,7 @@ async function scripts() {
               'ds5_finetune', 'auto_calibrate_stick_centers', 'flash_all_changes',
               'reboot_controller', 'welcome_accepted', 'show_info_tab',
               'nvslock', 'nvsunlock', 'refresh_nvstatus', 'show_edge_modal',
-              'show_donate_modal', 'show_settings_modal'
+              'show_donate_modal', 'show_settings_modal', 'checkForAppUpdates'
             ],
             properties: {
               regex: /^_/

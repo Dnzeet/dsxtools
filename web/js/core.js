@@ -1,3 +1,4 @@
+import "./updater.js";
 'use strict';
 
 import { sleep, float_to_str, dec2hex, dec2hex32, lerp_color, initAnalyticsApi, la } from './utils.js';
