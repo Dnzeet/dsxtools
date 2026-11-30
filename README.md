@@ -12,6 +12,8 @@ Same as the web version, over USB:
 - Live input view, stick and button testing
 - Controller info such as model, firmware and battery
 - Save the result to the controller's memory
+- Drift test: ten seconds with the sticks released, then the average offset and jitter of each stick
+- History: calibrations, saves and drift tests are logged per controller (kept on the phone), so you can compare before and after
 
 The original project lists DualShock 4, DualSense, DualSense Edge and the PS VR2 Sense controller as supported. On this Android build only the DualShock 4 (CUH-ZCT1, `054c:05c4`) has actually been tried.
 
@@ -19,7 +21,7 @@ The original project lists DualShock 4, DualSense, DualSense Edge and the PS VR2
 
 - Android 7.0 or newer with USB host (OTG) support
 - An OTG adapter and a USB cable that carries data, not just power
-- An internet connection, since the page loads Bootstrap, jQuery and Font Awesome from CDNs like the original site
+- No internet connection once installed: the build downloads Bootstrap, jQuery, Font Awesome and the fonts into the app (`scripts/make_offline.py`). If that download fails the page falls back to the CDNs, so the app then needs a connection
 
 ## How it works
 

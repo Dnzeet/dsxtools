@@ -154,6 +154,9 @@
           </button>
         </li>
         <li class="nav-item" role="presentation">
+          <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history-content" type="button" role="tab" aria-controls="history-content" aria-selected="false">History</button>
+        </li>
+        <li class="nav-item" role="presentation">
           <button class="nav-link" id="debug-tab" data-bs-toggle="tab" data-bs-target="#debug-content" type="button" role="tab" aria-controls="debug-content" aria-selected="false">
             <i class="fas fa-bug"></i>&nbsp;&nbsp;<span class="ds-i18n">Debug</span>
           </button>
@@ -218,6 +221,7 @@
                 <button type="button" class="btn btn-primary ds-btn" onclick="ds5_finetune()" id="ds5finetune">
                   <span class="ds-i18n">Finetune stick calibration</span>
                 </button>
+                <button type="button" class="btn btn-primary ds-btn" onclick="start_drift_test()" id="driftTestBtn">Drift test</button>
                 <hr>
                 <button id="savechanges" type="button" class="btn btn-success ds-btn ds-i18n" onclick="flash_all_changes()">Save changes permanently</button>
                 <button id="restore-calibration-btn" type="button" class="btn btn-secondary ds-btn ds-i18n" onclick="openCalibrationHistoryModal()">Restore calibration</button>
@@ -342,6 +346,9 @@
           </div>
         </div>
 
+        <div class="tab-pane" id="history-content" role="tabpanel" aria-labelledby="history-tab">
+          <div id="history-body" class="ds-history"></div>
+        </div>
         <div class="tab-pane" id="debug-content" role="tabpanel" aria-labelledby="debug-tab">
           <div class="container-fluid py-4">
             <div class="row">

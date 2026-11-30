@@ -18,6 +18,7 @@ import {
 import { show_calibration_history_modal } from './modals/calibration-history-modal.js';
 import { FinetuneHistory } from './finetune-history.js';
 import * as theme from './theme.js'
+import { initExtras, attachExtras, recordSaved } from './android-extras.js';
 
 // Application State - manages app-wide state and UI
 const app = {
@@ -154,6 +155,7 @@ async function connect() {
 
   // Initialize controller manager with translation function
   controller = initControllerManager({ handleNvStatusUpdate });
+  attachExtras(controller);
   controller.setInputHandler(handleControllerInput);
 
   la("begin");
@@ -1209,6 +1211,7 @@ async function flash_all_changes() {
   edgeProgressModal?.hide();
 
   if (result?.success) {
+    recordSaved();
     if(result.isHtml) {
       show_popup(result.message, result.isHtml);
     } else {
@@ -1580,3 +1583,8 @@ window.show_quick_test_modal = () => {
 
 // Auto-initialize the application when the module loads
 gboot();
+
+initExtras({
+  getController: () => controller,
+  getCirc: () => ({ l: calculateCircularityError(ll_data), r: calculateCircularityError(rr_data) }),
+});

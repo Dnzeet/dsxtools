@@ -540,3 +540,34 @@ footer.fixed-bottom {
 .container-fluid.fixed-bottom {
   bottom: 12px !important;
 }
+
+/* ---- history and drift test -------------------------------------------- */
+
+.ds-history {
+  padding: 4px 0;
+}
+
+.ds-hist-table td,
+.ds-drift-table th,
+.ds-drift-table td {
+  font-size: 13px;
+  background: transparent;
+  border-color: var(--ds-line);
+}
+
+.ds-hist-time {
+  white-space: nowrap;
+  font-family: var(--ds-mono);
+  font-size: 12px;
+  color: var(--ds-muted);
+}
+
+.ds-drift-table td {
+  font-family: var(--ds-mono);
+}
+
+.progress {
+  --bs-progress-bg: var(--ds-line);
+  --bs-progress-bar-bg: var(--ds-accent);
+  height: 8px;
+}
