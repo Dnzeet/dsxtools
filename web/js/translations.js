@@ -54,19 +54,13 @@ export function lang_init(appState, handleLanguageChangeCb, welcomeModalCb) {
   translationState.lang_orig_text[".title"] = document.title;
   
   const force_lang = Storage.getString("force_lang");
-  if (force_lang != null) {
+  if (force_lang != null && force_lang !== 'en_us') {
     lang_set(force_lang, true).catch(error => {
       console.error("Failed to set forced language:", error);
     });
   } else {
-    const nlang = navigator.language.replace('-', '_').toLowerCase();
-    const ljson = available_langs[nlang];
-    if(ljson) {
-      la("lang_init", {"l": nlang});
-      lang_translate(ljson["file"], nlang, ljson["direction"]).catch(error => {
-        console.error("Failed to load initial language:", error);
-      });
-    }
+    // Default to English
+    lang_reset_page();
   }
   
   const langs = Object.keys(available_langs);

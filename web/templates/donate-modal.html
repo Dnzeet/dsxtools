@@ -1,36 +1,75 @@
-<div class="modal fade" id="donateModal" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+<div class="modal fade" id="donateModal" tabindex="-1" aria-labelledby="donateModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title"></h5>
+        <h5 class="modal-title d-flex align-items-center gap-2" id="donateModalLabel">
+          <i class="fas fa-heart text-danger"></i>
+          <span class="ds-i18n">Support this project</span>
+        </h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
-      <div class="modal-body p-4" id="donateBody">
-        <p class="ds-i18n">Hi, thank you for using this software.</p>
-        <p><span class="ds-i18n">If you're finding it helpful and you want to support my efforts, feel free to</span> <a href="https://paypal.me/alaincarlucci" target="_blank" class="text-body-secondary ds-i18n">buy me a coffee</a><span class="ds-i18n">! :)</span></p>
-        <p class="ds-i18n">Do you have any suggestion or issue? Drop me a message via email or discord.</p>
-        <p class="ds-i18n">Cheers!</p>
+      <div class="modal-body p-4 text-center">
+        <p class="text-muted mb-4">
+          If you find this utility helpful, consider supporting the developers who made this project and the Android port possible!
+        </p>
 
-        <div class="collapse" id="ethereumCollapse">
-            <div class="card card-body">
-                <h5 class="card-title">Ethereum Address</h5>
-                <center><img src="assets/donate.png" width="128px" /></center>
-                <input type="text" class="form-control" value="0x27dDA2f15A6A477fcdFB3709Ed0760aEF0246D5D" readonly />
+        <!-- Two Equal Support Cards -->
+        <div class="d-flex flex-column gap-3">
+          
+          <!-- Saweria (dnzeey) -->
+          <div class="card border bg-body-tertiary">
+            <div class="card-body d-flex justify-content-between align-items-center p-3">
+              <div class="text-start">
+                <div class="fw-bold d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-mug-hot text-warning fs-5"></i>
+                  <span>Saweria (dnzeey)</span>
+                </div>
+                <small class="text-muted">Support Android Port &amp; Maintenance</small>
+              </div>
+              <a href="https://saweria.co/dnzeey" target="_blank" class="btn btn-warning text-dark fw-semibold px-3 d-flex align-items-center gap-1">
+                <span>Support</span>
+                <i class="fas fa-arrow-up-right-from-square small ms-1"></i>
+              </a>
             </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button data-bs-toggle="collapse" data-bs-target="#ethereumCollapse" aria-expanded="false" aria-controls="ethereumCollapse" type="button" class="btn btn-success">
-            <svg class="bi" width="18" height="18"><use xlink:href="#ethereum"/></svg>&nbsp;Ethereum
-        </button>
+          </div>
 
-                <button onclick="window.open('https://saweria.co/dnzeey', '_blank')" type="button" class="btn btn-warning text-dark fw-semibold" data-bs-dismiss="modal">
-            <i class="fa-solid fa-mug-hot me-1"></i>Saweria (dnzeey)
-        </button>
-        <button onclick="window.open('https://paypal.me/alaincarlucci')" type="button" class="btn btn-primary" data-bs-dismiss="modal">
-            <svg class="bi" width="18" height="18"><use xlink:href="#paypal"/></svg>&nbsp;&nbsp;PayPal
-        </button>
+          <!-- Coffee / PayPal (Original Author) -->
+          <div class="card border bg-body-tertiary">
+            <div class="card-body d-flex justify-content-between align-items-center p-3">
+              <div class="text-start">
+                <div class="fw-bold d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-coffee text-primary fs-5"></i>
+                  <span>Buy Coffee (Author)</span>
+                </div>
+                <small class="text-muted">Support Original Web &amp; Reverse-Engineering</small>
+              </div>
+              <a href="https://paypal.me/alaincarlucci" target="_blank" class="btn btn-outline-primary fw-semibold px-3 d-flex align-items-center gap-1">
+                <span>PayPal</span>
+                <i class="fas fa-arrow-up-right-from-square small ms-1"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Crypto / Ethereum Collapsible -->
+        <div class="mt-3 text-start">
+          <button class="btn btn-sm btn-link text-decoration-none text-muted p-0" type="button" data-bs-toggle="collapse" data-bs-target="#ethereumCollapse" aria-expanded="false" aria-controls="ethereumCollapse">
+            <i class="fab fa-ethereum me-1"></i>Donate via Crypto (Author's Ethereum)
+          </button>
+          <div class="collapse mt-2" id="ethereumCollapse">
+            <div class="card card-body p-2 bg-body">
+              <small class="text-muted mb-1">Author ETH Address:</small>
+              <input type="text" class="form-control form-control-sm font-monospace text-center" value="0x27dDA2f15A6A477fcdFB3709Ed0760aEF0246D5D" readonly onclick="this.select();">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
