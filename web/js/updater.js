@@ -1,5 +1,5 @@
 
-const CURRENT_VERSION = 'v1.0.0';
+const CURRENT_VERSION = 'v1.0.1';
 
 async function checkForAppUpdates() {
   const btn = document.getElementById('checkUpdateBtn');
